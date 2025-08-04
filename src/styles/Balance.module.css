@@ -1,0 +1,377 @@
+.container {
+  padding: 20px;
+  color: white;
+  flex: 1;
+  min-height: calc(100vh - 71px); /* Учитываем padding */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4d5095;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: black;
+}
+
+.editButton {
+  border: none;
+  background: none;
+  color: #5d3fd3;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Контейнер для селектора валюты */
+.currencySelector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #4d5095; /* Используем ваш цвет для текста */
+}
+
+.currencySelector label {
+  font-weight: bold;
+}
+
+.currencySelector select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px; /* Соответствует вашему стилю border-radius */
+  font-size: 14px;
+  background-color: #fff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Соответствует вашему стилю modalInput */
+  color: #6d3fa5; /* Используем ваш цвет текста */
+  cursor: pointer;
+  transition: border-color 0.3s ease; /* Соответствует вашему стилю переходов */
+}
+
+.currencySelector select:focus {
+  border-color: #5d3fd3; /* Используем ваш цвет акцента */
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(93, 63, 211, 0.2); /* Легкая тень при фокусе */
+}
+
+/* Контейнер для всех блоков */
+.categoriesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Стили для каждого блока */
+.category {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 10px;
+  width: 100%;
+  max-width: 400px;
+  min-height: 200px;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Для правильного позиционирования кнопки */
+}
+
+/* Контейнер для подкатегорий */
+.subcategories {
+  flex: 1;
+  overflow-y: auto; /* Прокрутка только для подкатегорий */
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 1200px) {
+  .category {
+    max-width: 45%;
+  }
+}
+
+@media (max-width: 800px) {
+  .category {
+    max-width: 100%;
+  }
+}
+
+.categoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #a7eee6;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.categoryTitle {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.subcategory {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  padding-left: 10px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  color: #6d3fa5;
+}
+
+.subcategoryName {
+  flex: 1;
+  font-size: 16px;
+  color: #6d3fa5;
+  font-weight: 400;
+}
+
+.subcategoryAmount {
+  font-size: 16px;
+  font-weight: normal;
+  margin-right: 10px;
+  color: #6d3fa5;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  margin-left: 5px;
+  margin-right: -5px;
+}
+
+.deleteButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.iconButton:hover {
+  color: #4a148c;
+}
+
+.deleteButton:hover {
+  color: #ff0000;
+}
+
+/* Контейнер для кнопки "Добавить" */
+.addButtonContainer {
+  position: sticky;
+  bottom: 0;
+  background-color: #fff; /* Чтобы кнопка не перекрывала содержимое */
+  padding: 10px 0;
+  text-align: center;
+}
+
+/* Стили для кнопки "Добавить" */
+.addCategoryButton {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  background-color: #5d3fd3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.addCategoryButton:hover {
+  background-color: #4a2fb0;
+}
+
+/* Стили для модального окна */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modalHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #4d5095;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #6d3fa5;
+}
+
+.closeButton:hover {
+  color: #4a148c;
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modalBody p {
+  margin: 0;
+  font-size: 14px;
+  color: #6d3fa5;
+}
+
+.modalBody label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #6d3fa5;
+}
+
+.modalInput {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  background-color: #fff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.3s ease;
+}
+
+.modalInput:focus {
+  border-color: #5d3fd3;
+  outline: none;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap : 10px;
+  margin-top: 20px;
+}
+
+.saveButton {
+  padding: 8px 16px;
+  background-color: #5d3fd3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.saveButton:hover {
+  background-color: #4a2fb0;
+}
+
+.cancelButton {
+  padding: 8px 16px;
+  background-color: #ccc;
+  color: #333;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.cancelButton:hover {
+  background-color: #b3b3b3;
+}
+
+/* Стили для контейнера суммы и селектора валюты */
+.amountContainer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.currencySelect {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background-color: white;
+  min-width: 150px;
+}
+.darkTheme {
+  background-color: #2A3D4F;
+  color: white;
+}
+
+.darkText {
+  color: white !important;
+}
+
+.darkSelector label {
+  color: white;
+}
+
+.darkSelect {
+  background-color: #3A4B5D;
+  border-color: #4A5B6D;
+  color: white;
+}
+
+.darkEditButton {
+  color: #a78bfa !important;
+}
+
+.darkButton {
+  background-color: #7c3aed;
+  color: white;
+}
+
+.darkButton:hover {
+  background-color: #6d28d9;
+}
+
+.loginButton {
+  padding: 8px 16px;
+  background-color: #5d3fd3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}

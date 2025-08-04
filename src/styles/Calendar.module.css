@@ -1,0 +1,170 @@
+.calendar {
+    width: 100%;
+    margin: auto;
+    box-shadow: 0 8px 20px #A9A3C1;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: transparent;
+    font-weight: 300;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: transparent;
+  }
+  
+  .header h2 {
+    margin: 0;
+    font-size: 1.2em;
+    text-transform: capitalize;
+    font-weight: 300;
+    color: #6d3fa5;
+  }
+  
+  .daysOfWeek {
+    display: flex;
+    justify-content: center; /* Центрируем, чтобы убрать лишние боковые отступы */
+    gap: 10px; /* Уменьшаем расстояние между колонками */
+    background-color: transparent;
+    padding: 5px 0;
+  }
+  
+  .daysOfWeek div {
+    flex: 1;
+    text-align: center;
+    font-weight: 400;
+    color: #6d3fa5;
+    font-size: 1.1em;
+    max-width: 40px; /* Ограничиваем ширину ячеек для компактности */
+  }
+  
+  .week {
+    display: flex;
+    justify-content: center; /* Центрируем, чтобы убрать лишние боковые отступы */
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  
+  .day {
+    flex: 1;
+    text-align: center;
+    padding: 5px; /* Уменьшаем padding для компактности */
+    font-size: 1.1em;
+    cursor: default;
+    box-sizing: border-box;
+    color: #6d3fa5;
+    max-width: 40px; /* Ограничиваем ширину ячеек */
+  }
+  
+  .day.empty {
+    color: rgba(255, 255, 255, 0.5);
+    background-color: transparent;
+  }
+  
+  .today {
+    background-color: #007bff;
+    color: white;
+    border-color: #0056b3;
+    font-weight: bold;
+    border-radius: 3px;
+  }
+  
+  .arrowButton {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5em;
+    color: #6d3fa5;
+    transition: color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .arrowButton:hover {
+    color: #007bff;
+    transform: scale(1.1);
+    outline: none;
+  }
+
+  /* Темная тема для календаря */
+:global(.dark) .calendar {
+  background-color: #f1f0f0; /* Белый фон для всего календаря */
+}
+
+:global(.dark) .header {
+  background-color: #f1f0f0; /* Белый фон для шапки */
+}
+
+:global(.dark) .daysOfWeek {
+  background-color: #f1f0f0; /* Белый фон для дней недели */
+}
+
+:global(.dark) .week {
+  background-color: #f1f0f0; /* Белый фон для недель */
+}
+
+:global(.dark) .day {
+  background-color: #f1f0f0; /* Белый фон для ячеек дней */
+}
+
+:global(.dark) .day.empty {
+  background-color: #f1f0f0; /* Белый фон для пустых ячеек */
+}
+
+:global(.dark) .today {
+  background-color: #007bff; /* Сохраняем цвет для сегодняшнего дня */
+  color: white; /* Белый текст для сегодняшнего дня */
+}
+
+  @media (max-width: 768px) {
+    .calendar {
+        width: 90%;
+        margin: 10px auto;
+    }
+
+    .header h2 {
+        font-size: 1em;
+    }
+
+    .daysOfWeek div {
+        font-size: 0.9em;
+        max-width: 30px;
+    }
+
+    .day {
+        font-size: 0.9em;
+        padding: 3px;
+        max-width: 30px;
+    }
+
+    .arrowButton {
+        font-size: 1.2em;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .calendar {
+        width: 80%;
+    }
+
+    .header h2 {
+        font-size: 1.1em;
+    }
+
+    .daysOfWeek div {
+        font-size: 1em;
+        max-width: 35px;
+    }
+
+    .day {
+        font-size: 1em;
+        padding: 4px;
+        max-width: 35px;
+    }
+
+    .arrowButton {
+        font-size: 1.4em;
+    }
+}
+

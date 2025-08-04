@@ -1,0 +1,160 @@
+/* Контейнер хедера */
+.header {
+  flex: 0 0 200px; /* Ширина бокового меню */
+  min-height: 100vh; /* Минимальная высота на всю страницу */
+  display: flex;
+  flex-direction: column; /* Расположение элементов вертикально */
+  align-items: center; /* Выравнивание по горизонтали */
+  padding: 20px 10px; /* Внутренние отступы */
+  transition: background-color 0.3s, color 0.3s; /* Плавный переход для темы */
+}
+
+/* Секция с информацией о пользователе */
+.info {
+  text-align: center;
+  margin-bottom: 20px; /* Отступ снизу */
+}
+
+.avatar {
+  width: 80px; /* Размер аватара */
+  height: 80px;
+  border-radius: 50%; /* Круглая форма */
+  object-fit: cover; /* Уменьшение изображения без искажений */
+  margin-bottom: 10px; /* Отступ под аватаром */
+}
+
+.username {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Секция с навигацией */
+.pages {
+  display: flex;
+  flex-direction: column; /* Вертикальное расположение ссылок */
+  gap: 3%; /* Расстояние между ссылками */
+  width: 100%;
+  margin-top: 40%; /* Увеличенный отступ от имени пользователя */
+}
+
+.link {
+  text-decoration: none; /* Убираем подчеркивание */
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  padding: 5px;
+  border-radius: 8px; /* Закругленные края */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Анимация при наведении */
+}
+
+.link:hover {
+  background-color: #5c4a99; /* Более тёмный фиолетовый цвет при наведении */
+}
+
+/* Контейнер для кнопки "Выйти" и переключателей тем */
+.controls {
+  margin-top: auto; /* Перемещаем блок вниз */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* Расстояние между переключателями тем и кнопкой "Выйти" */
+}
+
+/* Кнопка "Выйти" */
+.exit {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.login, .exit {
+  width: 100%; /* Чтобы кнопка занимала всю ширину */
+}
+
+.loginButton, .logoutButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Контейнер для переключателей тем */
+.themeControls {
+  display: flex;
+  gap: 10px; /* Расстояние между иконками солнца и луны */
+}
+
+/* Переключатели тем (солнце и луна) */
+.themeToggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.3s;
+}
+
+.themeToggle:hover {
+  transform: scale(1.1);
+}
+
+/* Светлая тема */
+:global(.light) .header {
+  background-color: #7162ae; /* Фиолетовый фон */
+  color: #fff; /* Белый текст */
+}
+
+:global(.light) .username {
+  color: #f1f1f1;
+}
+
+:global(.light) .link {
+  color: #f1f1f1;
+}
+
+:global(.light) .link:hover {
+  background-color: #5c4a99; /* Более тёмный фиолетовый цвет при наведении */
+}
+
+:global(.light) .loginButton,
+:global(.light) .logoutButton {
+  color: #f1f1f1;
+}
+
+:global(.light) .loginButton:hover,
+:global(.light) .logoutButton:hover {
+  color: #ffcccc;
+}
+
+/* Темная тема */
+:global(.dark) .header {
+  background-color: #3f596d; /* Цвет хедера из предоставленного изображения */
+  color: #e0e0e0; /* Светлый текст */
+}
+
+:global(.dark) .username {
+  color: #e0e0e0;
+}
+
+:global(.dark) .link {
+  color: #fff; /* Светлый акцентный цвет */
+}
+
+:global(.dark) .link:hover {
+  background-color: #5f7286; /* Более светлый оттенок для темной темы */
+}
+
+:global(.dark) .loginButton,
+:global(.dark) .logoutButton {
+  color: #fff;
+}
+
+:global(.dark) .loginButton:hover,
+:global(.dark) .logoutButton:hover {
+  color: #ff9999; /* Более мягкий оттенок для темной темы */
+}

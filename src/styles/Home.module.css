@@ -1,0 +1,37 @@
+.container {
+  padding: 40px;
+  
+  margin: 0 auto; /* Центрирование контейнера */
+  min-height: 100%; /* Убираем 100vh, чтобы не перекрывать всю высоту */
+}
+
+.content {
+  display: flex;
+  gap: 40px;
+  justify-content: space-between;
+  flex-wrap: wrap; /* Разрешаем перенос элементов на мобильных устройствах */
+}
+
+.leftColumn {
+  flex: 1;
+  max-width: 70%; /* Ограничиваем ширину */
+  min-width: 300px; /* Минимальная ширина для адаптивности */
+}
+
+.rightColumn {
+  flex: 1;
+  max-width: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 250px; /* Минимальная ширина для адаптивности */
+}
+
+.goal {
+  flex: 1;
+}
+
+/* Темная тема для контейнера */
+:global(.dark) .container {
+  background-color: #2A3D4F;
+}

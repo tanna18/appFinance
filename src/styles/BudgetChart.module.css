@@ -1,0 +1,93 @@
+.chartContainer {
+  position: relative;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chart {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.summaryCircle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  background-color: #CBC7DD;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: none;
+}
+
+.totalAmount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #4d5095;
+  line-height: 1.2;
+}
+
+.percentage {
+  font-size: 16px;
+  color: #4d5095;
+  margin-top: 5px;
+}
+
+.customTooltip {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+}
+
+.customTooltip p {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.chartContainer {
+  position: relative;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chart {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.customTooltip {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+}
+
+.customTooltip.darkTooltip {
+  background-color: #2A3D4F;
+  border-color: #5d6b7a;
+  color: #e0e0e0;
+}
+
+
+.customTooltip.darkTooltip p {
+  color: #e0e0e0;
+}

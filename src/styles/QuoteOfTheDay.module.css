@@ -1,0 +1,98 @@
+.quoteContainer {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    text-align: center;
+  }
+  
+  .quoteText {
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: #6d3fa5;
+  }
+  
+  .quoteAuthor {
+    font-weight: normal;
+    color: #c6a7eb;
+  }
+  
+  h3 {
+    font-size: 1.2rem; /* Увеличиваем размер для выразительности */
+    background: linear-gradient(
+      90deg,
+      #4d5095,
+      #6d3fa5,
+      #a472cf,
+      #6d3fa5,
+      #4d5095
+    ); /* Градиент с несколькими оттенками */
+    background-size: 200%; /* Увеличиваем размер фона для анимации */
+    -webkit-background-clip: text; /* Применяем градиент к тексту */
+    background-clip: text;
+    color: transparent; /* Делаем текст прозрачным, чтобы виден был градиент */
+    animation: shimmer 3s linear infinite; /* Запускаем анимацию */
+  }
+
+  :global(.dark) .quoteContainer {
+    background-color: #f1f0f0;
+  }
+  
+  /* Анимация переливания */
+  @keyframes shimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+
+/* Медиа-запросы */
+@media (max-width: 768px) {
+    .quoteContainer {
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    .quoteText {
+        font-size: 1rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .quoteContainer {
+        padding: 18px;
+        margin-top: 15px;
+    }
+
+    .quoteText {
+        font-size: 1.1rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    .quoteContainer {
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .quoteText {
+        font-size: 1.2rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+}

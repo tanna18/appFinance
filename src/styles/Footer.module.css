@@ -1,0 +1,40 @@
+.footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #000000;
+  }
+  
+  .socials {
+    display: flex;
+  }
+  
+  .socials a {
+    margin-left: 6px;
+    text-decoration: none; /* Убираем подчеркивание */
+  }
+  
+  .socials img {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .socials a:hover img {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  
+  .rights {
+    flex-grow: 1;
+  }
+
+
+/* Темная тема */
+:global(.dark) .footer {
+  background-color: #2A3D4F; /* Цвет хедера из предоставленного изображения */
+  color: #e0e0e0; /* Светлый текст */
+}

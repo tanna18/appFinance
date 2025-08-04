@@ -1,0 +1,366 @@
+.reportsContainer {
+  padding: 20px;
+  flex: 1;
+  min-height: calc(100vh - 71px); /* Учитываем padding */
+  margin: 0 auto;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s;
+  overflow: hidden; /* Убираем полосу прокрутки */
+  width: 100%;
+  max-width: 100%;
+}
+/* Стили для заголовка */
+.reportsContainer h1 {
+  font-size: 32px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  transition: color 0.3s; /* Плавный переход для цвета текста */
+}
+
+/* Стили для блока с датами */
+.dateRange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  border-radius: 20px;
+  padding: 8px 16px;
+  transition: background 0.3s, color 0.3s; /* Плавный переход для темы */
+}
+
+/* Стили для текста дат */
+.dateRange span {
+  margin: 0 5px;
+  font-weight: 500;
+}
+
+/* Стили для стрелки */
+.dateRange span:nth-child(2) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  margin: 0 10px;
+}
+
+.chartContainer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-radius: 0;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.chartWrapper {
+  flex: 0 0 auto;
+  width: 600px;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+}
+
+.chartCenterText {
+  font-size: 20px;
+  font-weight: 500;
+  transition: fill 0.3s; /* Плавный переход для цвета текста */
+}
+
+.chartCenterText tspan:nth-child(2) {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.chartPercentageLabel {
+  font-size: 14px;
+  fill: #000000; /* Оставляем черный цвет, так как он читаем на всех фонах */
+  font-weight: 400;
+}
+
+.legendTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  text-align: center;
+  transition: color 0.3s; /* Плавный переход для цвета текста */
+}
+
+.customLegend {
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 0 0 auto;
+  min-width: 200px;
+  max-width: 300px;
+  box-sizing: border-box;
+  margin: 35px 0 0 35px;
+  transition: background-color 0.3s; /* Плавный переход для фона */
+}
+
+.legendItem {
+  display: flex;
+  justify-content: space-between; /* Сумма прижимается к правому краю */
+  align-items: center;
+  width: 100%; /* Убедимся, что элемент занимает всю ширину */
+  margin-bottom: 4px;
+  line-height: 1.2;
+  transition: color 0.3s; /* Плавный переход для цвета текста */
+}
+
+.legendLeft {
+  display: flex;
+  align-items: center;
+  flex: 1; /* Растягиваем, но с ограничением */
+  max-width: 70%; /* Ограничиваем ширину, чтобы сумма оставалась справа */
+}
+
+.legendValue {
+  font-size: 14px;
+  text-align: right; /* Выравниваем текст суммы по правому краю */
+  flex-shrink: 0; /* Не даём сумме сжиматься */
+  min-width: 80px; /* Фиксированная минимальная ширина для суммы */
+}
+
+.legendColor {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+
+.legendCategory {
+  font-size: 16px; /* Увеличиваем шрифт для названия категории */
+  font-weight: 500;
+  margin-right: 5px;
+}
+
+.legendPercentage {
+  font-size: 14px;
+}
+
+/* Светлая тема */
+
+
+:global(.light) .reportsContainer h1 {
+  color: #4d5095; /* Фиолетовый заголовок */
+}
+
+:global(.light) .dateRange {
+  color: #ffffff;
+  background: linear-gradient(90deg, #a3c7d6 0%, #d6e3e9 100%); /* Градиент для дат */
+}
+
+:global(.light) .dateRange span:nth-child(2) {
+  color: #ffffff;
+}
+
+:global(.light) .chartCenterText {
+  fill: #333;
+}
+
+:global(.light) .chartCenterText tspan:nth-child(2) {
+  fill: #666;
+}
+
+:global(.light) .legendTitle {
+  color: #ffffff;
+}
+
+:global(.light) .customLegend {
+  background-color: #a3c7d6; /* Светлый фон для легенды */
+}
+
+:global(.light) .legendItem {
+  color: #ffffff;
+}
+
+/* Темная тема */
+:global(.dark) .reportsContainer {
+  background-color: #2A3D4F; /* Темный фон для контейнера */
+}
+
+:global(.dark) .reportsContainer h1 {
+  color: #fff; /* Светлый акцентный цвет для заголовка */
+}
+
+:global(.dark) .dateRange {
+  color: #e0e0e0;
+  background: linear-gradient(90deg, #6d7b82 0%, #6d7b82 100%); /* Темный градиент для дат */
+}
+
+:global(.dark) .dateRange span:nth-child(2) {
+  color: #e0e0e0;
+}
+
+:global(.dark) .chartCenterText {
+  fill: #e0e0e0;
+}
+
+:global(.dark) .chartCenterText tspan:nth-child(2) {
+  fill: #b0b0b0;
+}
+
+:global(.dark) .legendTitle {
+  color: #e0e0e0;
+}
+
+:global(.dark) .customLegend {
+  background-color: #6d7b82; /* Темный фон для легенды */
+}
+
+:global(.dark) .legendItem {
+  color: #e0e0e0;
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 768px) {
+  .reportsContainer {
+    padding: 10px;
+  }
+
+  .reportsContainer h1 {
+    font-size: 24px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+  }
+
+  .dateRange {
+    font-size: 14px;
+    padding: 6px 12px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .dateRange span:nth-child(2) {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    margin: 0 8px;
+  }
+
+  .chartContainer {
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0;
+  }
+
+  .chartWrapper {
+    width: 100%;
+    max-width: 500px;
+    min-width: 350px;
+    padding: 0;
+  }
+
+  .customLegend {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .chartCenterText {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .chartCenterText tspan:nth-child(2) {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .chartPercentageLabel {
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .legendValue {
+    font-size: 12px;
+  }
+
+  .legendCategory {
+    font-size: 14px;
+    margin-right: 4px;
+  }
+
+  .legendPercentage {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reportsContainer h1 {
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+  }
+
+  .dateRange {
+    font-size: 12px;
+    padding: 4px 8px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  .dateRange span:nth-child(2) {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    margin: 0 6px;
+  }
+
+  .chartContainer {
+    gap: 5px;
+  }
+
+  .chartWrapper {
+    max-width: 400px;
+    min-width: 300px;
+  }
+
+  .customLegend {
+    max-width: 300px;
+  }
+
+  .chartCenterText {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .chartCenterText tspan:nth-child(2) {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .chartPercentageLabel {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .legendValue {
+    font-size: 10px;
+  }
+
+  .legendCategory {
+    font-size: 12px;
+    margin-right: 3px;
+  }
+
+  .legendPercentage {
+    font-size: 10px;
+  }
+
+  .legendColor {
+    width: 10px;
+    height: 10px;
+  }
+}
